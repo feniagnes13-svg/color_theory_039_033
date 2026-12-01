@@ -1,0 +1,76 @@
+/* ===== Perbaikan tampilan HP & laptop ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background-attachment:scroll!important;background-color:var(--bg)}
+img{max-width:100%}
+
+/* Mode scroll: layar sempit (HP portrait) ATAU layar pendek (HP landscape) */
+@media (max-width:860px), (max-height:540px){
+  html,body{height:auto}
+  body{display:block!important;height:auto!important;min-height:100vh;min-height:100dvh;overflow-x:hidden!important;overflow-y:auto!important;
+       padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  main{display:block!important;overflow:visible!important;flex:none!important;min-height:0;padding-left:clamp(12px,4vw,56px);padding-right:clamp(12px,4vw,56px)}
+  .grid,.cg{display:grid}
+  .grid>*+*,.cg>*+*{margin-top:0}
+  .fit{flex:none!important;min-height:0!important;grid-template-rows:none!important}
+  .fit>*{min-height:0!important}
+  .card.fillcard,.fillcard{height:auto!important}
+  .vc{justify-content:flex-start}
+  .imgbox,.rounded{height:auto!important}
+  .imgbox img,.rounded img{max-height:none!important;width:100%;height:auto}
+  .imgbox img[style*="max-height"]{max-height:none!important}
+  /* slide 4 */
+  .s4a,.s4b{display:block}
+  .harms{display:block!important}
+  .harm{display:grid!important;grid-template-columns:72px 1fr!important;padding:12px 0}
+  .harm img{width:72px!important;height:auto}
+  .tboxes{display:block!important}
+  .tbox{margin-top:12px}
+  /* slide 9 */
+  .s9r{height:auto!important}
+  .s9l{align-self:auto}
+  /* slide 11/12 */
+  .s11,.s12{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}
+  .s12b{display:grid;grid-template-columns:1fr!important}
+  /* slide 13/14/15 */
+  .s13,.s14{display:block!important}
+  .s13>*+*{margin-top:16px}
+  .tablewrap{-webkit-overflow-scrolling:touch}
+  /* hero index & penutup */
+  .hero,.end{display:grid!important;grid-template-columns:1fr!important;padding-top:120px!important;gap:20px}
+  .hero-text{transform:none!important}
+  .hero h1{white-space:normal!important;font-size:clamp(2rem,11vw,3.4rem)!important}
+  .hero h2{font-size:clamp(1.1rem,5vw,1.6rem)!important}
+  .end h1{white-space:normal!important;font-size:clamp(2.2rem,12vw,3.6rem)!important}
+  .end .txt{padding-bottom:0!important;align-self:auto!important}
+  .team{display:block!important;font-size:1rem!important;min-width:0!important}
+  .hero .imgbox,.end .imgbox{height:auto!important}
+  .hero .imgbox img,.end .imgbox img{max-width:85%!important;margin:0 auto}
+  /* slide 5 & 6 */
+  .cg{grid-template-columns:1fr!important}
+  .palette{grid-template-columns:repeat(4,1fr)}
+  .pal{width:clamp(52px,16vw,72px)}
+  #res{min-height:0!important}
+  /* referensi */
+  ol.refs li{font-size:.9rem}
+  /* navigasi menempel di bawah layar */
+  .nav{position:fixed!important;left:0;right:0;bottom:0;z-index:50;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .nav-in{padding:8px clamp(12px,4vw,56px)}
+  .btn{padding:10px 20px}
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .top h1{font-size:clamp(1.05rem,5vw,1.4rem)}
+}
+/* layar pendek tapi lebar (HP landscape): kolom tetap berdampingan */
+@media (min-width:861px) and (max-height:540px){
+  .fit{grid-template-columns:revert-layer}
+  .g2,.g-1-1{grid-template-columns:1fr 1fr!important}
+  .g-5-7{grid-template-columns:5fr 6fr!important}
+  .cg{grid-template-columns:1fr .9fr 1fr!important}
+  .hero,.end{grid-template-columns:1.3fr 1fr!important}
+  .s12b{grid-template-columns:1fr 1fr!important}
+  .imgbox img,.rounded img{max-height:70vh!important;width:auto}
+  .harm{grid-template-columns:90px 1fr!important}
+}
+@media (max-width:860px){body{background-size:100% auto!important;background-position:top center!important}
+  .hero,.end{padding-top:100px!important}}
+/* tabel jangan memaksa lebar di HP */
+@media (max-width:860px){table{min-width:560px}}
