@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Color Psychology – Color Theory dalam Desain Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2340; --blue:#2F4FC8; --line:#DDE1EA; --soft:#EEF1F9; --ink:#374151;
+  --bg:#F3F5FB; --card:#fff;
+  --fs:clamp(.9rem,min(1.3vw,2.4vh),1.5rem);      /* teks isi */
+  --fh:clamp(1.15rem,min(1.9vw,3.6vh),2.2rem);    /* sub judul */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter','Roboto',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color:var(--navy); background:var(--bg) url('gambar/Bg2.jpg') right center/cover no-repeat fixed;
+  display:flex; flex-direction:column; height:100vh; height:100dvh; line-height:1.5; overflow:hidden;
+}
+.top{display:flex;align-items:center;gap:14px;padding:clamp(8px,1.8vh,20px) clamp(16px,3.5vw,56px) 0;max-width:1400px;width:100%;margin:0 auto;flex:none}
+.top img{width:clamp(34px,5.5vh,52px);height:auto;flex:none}
+.top h1{font-size:clamp(1.2rem,min(2.4vw,4.4vh),2.1rem);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.badge{margin-left:auto;background:#DDF3E4;color:#188038;font-weight:600;border-radius:999px;padding:5px 16px;font-size:.9rem;white-space:nowrap}
+main{flex:1;min-height:0;width:100%;max-width:1400px;margin:0 auto;padding:clamp(8px,1.8vh,22px) clamp(16px,3.5vw,56px);display:flex;flex-direction:column;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,min(2vw,3.2vh),32px);box-shadow:0 6px 24px rgba(27,35,64,.07)}
+.card h2{color:var(--blue);font-size:var(--fh);font-weight:800;margin-bottom:.45em;line-height:1.25}
+.card h3{font-size:calc(var(--fs)*1.05);font-weight:800;margin:.9em 0 .5em;color:var(--navy)}
+.card p{font-size:var(--fs);color:var(--ink)}
+.grid{display:grid;gap:clamp(12px,2.4vh,22px)}
+.g2,.g-1-1{grid-template-columns:1fr 1fr}
+.g-5-7{grid-template-columns:5fr 6fr}
+.center{align-items:center}
+.stretch{align-items:stretch}
+.fit{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.fit>*{min-height:0}
+.vc{display:flex;flex-direction:column;justify-content:center}
+.imgbox{display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
+.imgbox img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain}
+.rounded{border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
+.rounded img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain}
+ul.plain{list-style:none}
+ul.plain li{margin:.55em 0;font-size:var(--fs);color:var(--ink)}
+ul.plain li b{color:var(--navy)}
+ul.dots li{display:flex;gap:12px;align-items:flex-start}
+.sw{flex:none;width:1.9em;height:1.5em;border-radius:8px;border:1px solid rgba(0,0,0,.1);margin-top:.05em}
+.bar{flex:none;width:2.6em;height:.6em;border-radius:99px;margin-top:.55em}
+ul.bul{padding-left:1.25em}
+ul.bul li{margin:.55em 0;font-size:var(--fs);color:var(--ink)}
+ul.bul li b{color:var(--navy)}
+/* nav */
+.nav{flex:none;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+.nav-in{max-width:1400px;margin:0 auto;padding:clamp(7px,1.4vh,14px) clamp(16px,3.5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.count{color:#5f6672;font-size:1rem;letter-spacing:.02em}
+.btns{display:flex;gap:12px}
+.btn{font:inherit;font-weight:600;font-size:1rem;text-decoration:none;border-radius:999px;padding:clamp(7px,1.3vh,11px) 24px;border:0;cursor:pointer;transition:transform .12s, filter .12s}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.prev{background:#F0F0F0;color:#111}
+.btn.next{background:#DDEFFF;color:#0A84E8}
+.btn.off{opacity:.4;pointer-events:none}
+/* layar kecil / HP: boleh scroll */
+@media (max-width:860px){
+  body{height:auto;min-height:100vh;overflow:auto}
+  main{overflow:visible}
+  .g2,.g-1-1,.g-5-7{grid-template-columns:1fr}
+  .fit{grid-template-rows:none}
+  .imgbox,.rounded{height:auto}
+  .imgbox img,.rounded img{max-height:none}
+  .badge{display:none}
+  :root{--fs:1rem;--fh:1.3rem}
+}
+
+.intro{margin-bottom:22px}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px;justify-items:center}
+.pal{width:clamp(54px,7vw,84px);aspect-ratio:1;border-radius:50%;border:3px solid #D5D9E4;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.pal:hover{transform:translateY(-3px) scale(1.05)}
+.pal[aria-pressed=true]{border-color:var(--navy);outline:3px solid #fff;box-shadow:0 0 0 3px var(--navy),0 6px 14px rgba(0,0,0,.25);transform:scale(1.06)}
+.pal:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#res{border:4px solid #E01E26;transition:border-color .2s;min-height:100%}
+#res h2{font-size:clamp(1.5rem,2.6vw,2.2rem);margin-bottom:14px;transition:color .2s}
+#res h2 span{font-size:.8em}
+#res p{margin:10px 0}
+#res p b{color:var(--navy)}
+.swatch-big{height:70px;border-radius:14px;margin-bottom:16px;border:1px solid rgba(0,0,0,.1);transition:background .2s}
+</style>
+<link rel="stylesheet" href="fix.css">
+<link rel="stylesheet" href="enhance.css">
+</head>
+<body>
+<header class="top"><img src="gambar/Logo2.png" alt="Logo Color Theory"><h1>Color Psychology</h1><span class="badge">15 Slides</span></header>
+<main>
+<section class="card intro"><p>Color psychology adalah ilmu yang mempelajari bagaimana warna dapat memengaruhi perasaan, suasana hati, dan perilaku seseorang. Dalam desain digital, pemilihan warna dapat membantu menyampaikan pesan dan membangun kesan tertentu kepada pengguna.</p></section>
+<div class="grid g2 stretch s6g">
+  <section class="card s6l"><h3>Klik sebuah warna untuk melihat maknanya</h3>
+    <div class="palette" id="palette" role="group" aria-label="Pilihan warna"></div></section>
+  <section class="card s6r" id="res" aria-live="polite">
+    <div class="swatch-big" id="big"></div>
+    <h2 id="rName"></h2>
+    <p><b>Makna :</b> <span id="rMean"></span></p>
+    <p><b>Contoh :</b> <span id="rEx"></span></p>
+  </section>
+</div>
+</main>
+<nav class="nav" aria-label="Navigasi slide"><div class="nav-in">
+  <span class="count">SLIDE 06 / 15</span>
+  <div class="btns">
+    <a class="btn prev" id="prev" href="slide_05.html">Previous</a>
+    <a class="btn next" id="next" href="slide_07.html">Next →</a>
+  </div>
+</div></nav>
+<script>
+document.addEventListener('keydown', function(e){
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type!=='range') return;
+  if (e.key==='ArrowLeft'){ var p=document.getElementById('prev'); if(p && !p.classList.contains('off')) location.href=p.href; }
+  if (e.key==='ArrowRight'){ var x=document.getElementById('next'); if(x && !x.classList.contains('off')) location.href=x.href; }
+});
+
+(function(){
+  var colors=[
+    {n:'Merah',  h:'#E01E26', m:'energi, urgensi, bahaya, gairah', e:'tombol hapus, error, notifikasi, warning, dsb.'},
+    {n:'Biru',   h:'#2F4FC8', m:'tepercaya, tenang, profesional, stabil', e:'bank, jejaring sosial, perusahaan teknologi, tombol aksi utama.'},
+    {n:'Hijau',  h:'#3FBF1C', m:'alam, sehat, berhasil, lanjut', e:'status sukses, lalu lintas lancar, WhatsApp, tombol konfirmasi.'},
+    {n:'Kuning', h:'#FFD600', m:'ceria, optimis, hangat, perhatian', e:'peringatan ringan, sorotan penting, label promo.'},
+    {n:'Oranye', h:'#FF8A00', m:'semangat, ramah, kreatif, antusias', e:'tombol ajakan (call to action), diskon, lalu lintas mulai padat.'},
+    {n:'Ungu',   h:'#8B2BA6', m:'kreatif, mewah, imajinatif, misterius', e:'produk kreatif dan hiburan, fitur premium, aplikasi kecantikan.'},
+    {n:'Hitam',  h:'#1B2340', m:'elegan, kuat, formal, canggih', e:'teks utama, mode gelap, merek mewah dan fashion.'},
+    {n:'Putih',  h:'#FFFFFF', m:'bersih, sederhana, ruang lega, murni', e:'latar halaman, ruang kosong (white space), tampilan minimalis.'}
+  ];
+  var pal=document.getElementById('palette'), res=document.getElementById('res');
+  function pick(i){
+    var c=colors[i];
+    [].forEach.call(pal.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+    var accent = c.h==='#FFFFFF' ? '#9AA3B5' : (c.h==='#FFD600' ? '#E0B800' : c.h);
+    res.style.borderColor=accent;
+    document.getElementById('big').style.background=c.h;
+    var nm=document.getElementById('rName'); nm.style.color=(c.h==='#FFD600'?'#B38F00':(c.h==='#FFFFFF'?'#1B2340':c.h));
+    nm.innerHTML=c.n+' <span>'+c.h+'</span>';
+    document.getElementById('rMean').textContent=c.m;
+    document.getElementById('rEx').textContent=c.e;
+  }
+  colors.forEach(function(c,i){
+    var b=document.createElement('button'); b.type='button'; b.className='pal'; b.style.background=c.h;
+    b.setAttribute('aria-label',c.n+' '+c.h); b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){pick(i);});
+    pal.appendChild(b);
+  });
+  pick(0);
+})();
+
+</script>
+<script>
+(function(){var sx=null,sy=null;
+document.addEventListener('touchstart',function(e){if(e.target.closest&&e.target.closest('input,.tablewrap'))return;var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+document.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*2){var a=document.getElementById(dx<0?'next':'prev');if(a&&!a.classList.contains('off'))location.href=a.href;}},{passive:true});})();
+</script>
+<script src="enhance.js"></script>
+</body>
+</html>

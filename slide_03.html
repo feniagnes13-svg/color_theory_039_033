@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pengertian Color Theory – Color Theory dalam Desain Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2340; --blue:#2F4FC8; --line:#DDE1EA; --soft:#EEF1F9; --ink:#374151;
+  --bg:#F3F5FB; --card:#fff;
+  --fs:clamp(.9rem,min(1.3vw,2.4vh),1.5rem);      /* teks isi */
+  --fh:clamp(1.15rem,min(1.9vw,3.6vh),2.2rem);    /* sub judul */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter','Roboto',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color:var(--navy); background:var(--bg) url('gambar/Bg2.jpg') right center/cover no-repeat fixed;
+  display:flex; flex-direction:column; height:100vh; height:100dvh; line-height:1.5; overflow:hidden;
+}
+.top{display:flex;align-items:center;gap:14px;padding:clamp(8px,1.8vh,20px) clamp(16px,3.5vw,56px) 0;max-width:1400px;width:100%;margin:0 auto;flex:none}
+.top img{width:clamp(34px,5.5vh,52px);height:auto;flex:none}
+.top h1{font-size:clamp(1.2rem,min(2.4vw,4.4vh),2.1rem);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.badge{margin-left:auto;background:#DDF3E4;color:#188038;font-weight:600;border-radius:999px;padding:5px 16px;font-size:.9rem;white-space:nowrap}
+main{flex:1;min-height:0;width:100%;max-width:1400px;margin:0 auto;padding:clamp(8px,1.8vh,22px) clamp(16px,3.5vw,56px);display:flex;flex-direction:column;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,min(2vw,3.2vh),32px);box-shadow:0 6px 24px rgba(27,35,64,.07)}
+.card h2{color:var(--blue);font-size:var(--fh);font-weight:800;margin-bottom:.45em;line-height:1.25}
+.card h3{font-size:calc(var(--fs)*1.05);font-weight:800;margin:.9em 0 .5em;color:var(--navy)}
+.card p{font-size:var(--fs);color:var(--ink)}
+.grid{display:grid;gap:clamp(12px,2.4vh,22px)}
+.g2,.g-1-1{grid-template-columns:1fr 1fr}
+.g-5-7{grid-template-columns:5fr 6fr}
+.center{align-items:center}
+.stretch{align-items:stretch}
+.fit{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.fit>*{min-height:0}
+.vc{display:flex;flex-direction:column;justify-content:center}
+.imgbox{display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
+.imgbox img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain}
+.rounded{border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
+.rounded img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain}
+ul.plain{list-style:none}
+ul.plain li{margin:.55em 0;font-size:var(--fs);color:var(--ink)}
+ul.plain li b{color:var(--navy)}
+ul.dots li{display:flex;gap:12px;align-items:flex-start}
+.sw{flex:none;width:1.9em;height:1.5em;border-radius:8px;border:1px solid rgba(0,0,0,.1);margin-top:.05em}
+.bar{flex:none;width:2.6em;height:.6em;border-radius:99px;margin-top:.55em}
+ul.bul{padding-left:1.25em}
+ul.bul li{margin:.55em 0;font-size:var(--fs);color:var(--ink)}
+ul.bul li b{color:var(--navy)}
+/* nav */
+.nav{flex:none;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+.nav-in{max-width:1400px;margin:0 auto;padding:clamp(7px,1.4vh,14px) clamp(16px,3.5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.count{color:#5f6672;font-size:1rem;letter-spacing:.02em}
+.btns{display:flex;gap:12px}
+.btn{font:inherit;font-weight:600;font-size:1rem;text-decoration:none;border-radius:999px;padding:clamp(7px,1.3vh,11px) 24px;border:0;cursor:pointer;transition:transform .12s, filter .12s}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.prev{background:#F0F0F0;color:#111}
+.btn.next{background:#DDEFFF;color:#0A84E8}
+.btn.off{opacity:.4;pointer-events:none}
+/* layar kecil / HP: boleh scroll */
+@media (max-width:860px){
+  body{height:auto;min-height:100vh;overflow:auto}
+  main{overflow:visible}
+  .g2,.g-1-1,.g-5-7{grid-template-columns:1fr}
+  .fit{grid-template-rows:none}
+  .imgbox,.rounded{height:auto}
+  .imgbox img,.rounded img{max-height:none}
+  .badge{display:none}
+  :root{--fs:1rem;--fh:1.3rem}
+}
+
+.s3l{display:grid;gap:clamp(12px,2.4vh,22px);align-content:center}
+</style>
+<link rel="stylesheet" href="fix.css">
+<link rel="stylesheet" href="enhance.css">
+</head>
+<body>
+<header class="top"><img src="gambar/Logo2.png" alt="Logo Color Theory"><h1>Pengertian Color Theory</h1><span class="badge">15 Slides</span></header>
+<main>
+<div class="grid fit center s3g" style="grid-template-columns:minmax(0,5fr) minmax(0,8fr)">
+  <div class="s3l">
+    <section class="card"><h2>Apa itu Color Theory?</h2>
+    <p>Ilmu yang mempelajari bagaimana warna terbentuk, dipadukan, dan digunakan dalam desain. Teori warna membantu desainer memilih kombinasi warna yang tepat agar desain terlihat menarik, harmonis, dan mudah dipahami.</p></section>
+    <section class="card"><h2>Color Wheel</h2>
+    <ul class="bul">
+      <li><b>Warna Primer</b>: Warna dasar yang tidak berasal dari campuran warna lain</li>
+      <li><b>Warna Sekunder</b>: Warna hasil campuran dua warna primer</li>
+      <li><b>Warna Tersier</b>: Warna hasil campuran warna primer dan sekunder</li>
+    </ul></section>
+  </div>
+  <div class="imgbox"><img src="gambar/Logo1.png" alt="Color wheel"></div>
+</div>
+</main>
+<nav class="nav" aria-label="Navigasi slide"><div class="nav-in">
+  <span class="count">SLIDE 03 / 15</span>
+  <div class="btns">
+    <a class="btn prev" id="prev" href="slide_02.html">Previous</a>
+    <a class="btn next" id="next" href="slide_04.html">Next →</a>
+  </div>
+</div></nav>
+<script>
+document.addEventListener('keydown', function(e){
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type!=='range') return;
+  if (e.key==='ArrowLeft'){ var p=document.getElementById('prev'); if(p && !p.classList.contains('off')) location.href=p.href; }
+  if (e.key==='ArrowRight'){ var x=document.getElementById('next'); if(x && !x.classList.contains('off')) location.href=x.href; }
+});
+
+</script>
+<script>
+(function(){var sx=null,sy=null;
+document.addEventListener('touchstart',function(e){if(e.target.closest&&e.target.closest('input,.tablewrap'))return;var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+document.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*2){var a=document.getElementById(dx<0?'next':'prev');if(a&&!a.classList.contains('off'))location.href=a.href;}},{passive:true});})();
+</script>
+<script src="enhance.js"></script>
+</body>
+</html>

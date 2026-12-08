@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kuis Rame-rame</title>
+<style>body{font-family:system-ui,Arial;background:#F3F5FB;color:#1B2340;margin:0 auto;max-width:480px;padding:16px}button,input{font:inherit;width:100%;box-sizing:border-box;padding:14px;margin:6px 0;border-radius:14px;border:2px solid #DDE1EA;background:#fff;color:#1B2340}.u{background:#2F4FC8;color:#fff;font-weight:700}.k{background:#FFF3C4;padding:10px;border-radius:12px}li{display:flex;justify-content:space-between;padding:6px 0}ol{padding-left:22px}img{width:110px}</style></head><body>
+<h2>🎨 Kuis Rame-rame</h2><div id="a"></div><h3>🏆 Peringkat</h3><ol id="r"></ol>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+var t='',last='',msg='',c,data={papan:[]},nm='',a=document.getElementById('a'),r=document.getElementById('r');
+try{t=sessionStorage.getItem('kt')||''}catch(e){}
+if(!t){t=Math.random().toString(36).slice(2);try{sessionStorage.setItem('kt',t)}catch(e){}}
+function el(g,x,c){var e=document.createElement(g);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function kirim(m){m.t=t;if(c&&c.open)c.send(m)}
+function putus(){last='';a.textContent='Koneksi terputus. Pastikan laptop presenter tetap di slide 15, lalu muat ulang halaman ini.'}
+a.textContent='Menyambungkan...';
+if(window.Peer){var peer=new Peer();peer.on('error',putus);peer.on('open',function(){c=peer.connect(new URLSearchParams(location.search).get('h'));
+ c.on('open',function(){kirim({a:'masuk'})});c.on('data',function(d){data=d;if(d.pesan)msg=d.pesan;draw(d)});c.on('close',putus)})}else putus();
+function btn(x,f,c){var b=el('button',x,c);b.onclick=f;a.appendChild(b);return b}
+function draw(d){ r.innerHTML='';d.papan.forEach(function(p){var li=el('li');li.appendChild(el('span',p.nama+(p.selesai?' ✅':'')));li.appendChild(el('b',p.poin));r.appendChild(li)});
+ var s=d.saya,key=JSON.stringify([s,msg,s&&s.hadiah?d.papan:0]);if(key===last)return;last=key;a.innerHTML='';
+ if(!s){var n=el('input');n.placeholder='Nama kamu';n.maxLength=14;a.appendChild(n);btn('Mulai Kuis',function(){kirim({a:'masuk',nama:n.value})},'u');return}
+ a.appendChild(el('p',s.nama+' · ⭐ '+s.poin+' poin'));
+ if(s.kabar)a.appendChild(el('p',s.kabar,'k'));if(msg)a.appendChild(el('p',msg,'k'));
+ if(s.hadiah){a.appendChild(el('p','Pilih targetmu:'));d.papan.forEach(function(p){if(p.id!==s.id)btn((s.hadiah==='bom'?'💣 ':'🦹 ')+p.nama+' ('+p.poin+')',function(){msg='';kirim({a:'serang',target:p.id})})});return}
+ var q=d.soal;if(!q){a.appendChild(el('p','🎉 Selesai! Lihat peringkatmu.'));return}
+ a.appendChild(el('h3',(s.i+1)+'/'+d.total+'. '+q.q));
+ if(q.img){var im=el('img');im.src='gambar/'+q.img;im.alt='Gambar soal';a.appendChild(im)}
+ if(q.sw)q.sw.forEach(function(c){var w=el('div');w.style.cssText='height:50px;border-radius:12px;background:'+c;a.appendChild(w)});
+ q.o.forEach(function(o,k){var b=btn(o.t||o,function(){msg='';kirim({a:'jawab',i:s.i,k:k})});if(o.bg){b.style.background=o.bg;b.style.color=o.fg}})}
+</script></body></html>
